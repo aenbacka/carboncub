@@ -1766,8 +1766,7 @@
                                           PanelTrim Engine WindshieldTrimFront LeftCowlFlap RightCowlFlap
                                           TailStrutLeftLower TailStrutLeftUpper TailStrutRightLower
                                           TailStrutRightUpper DashboardBody SwitchesDashboard1
-                                          SwitchesDashboard2 SwitchesDashboard3 SwitchesDashboard4
-                                          SwitchesDashboard5 SwitchesDashboard6 ButtonDashboard1 ButtonDashboard2
+                                          ButtonDashboard1 ButtonDashboard2
                                           ButtonDashboard3 ButtonDashboard9 ButtonDashboard10 ButtonDashboard11
                                           ButtonDashboard12 ButtonDashboard13 ButtonDashboard15
                                           LightPoint1 LightPoint2 LightPoint3 SquareButton CirclePullerDashboard1
@@ -2243,6 +2242,61 @@
             //    <[string8][InputIllumination0][InstrumentLighting.Output]>
             //    <[string8][InputIllumination1][PanelLighting.Output]>
             //>
+
+
+            // dashboard toggle switches (top row). The modelled lever pose is DOWN (= off);
+            // switch state 1 swings it ~52 deg up about the lateral axis through the mesh origin.
+            // If a lever moves the wrong way in the sim, negate its Scaling.
+            // MASTER
+            <[hingedbodygraphics][DashSwitchMasterLever][]
+                <[uint32][PositionID][Fuselage.R]>
+                <[uint32][OrientationID][Fuselage.Q]>
+                <[string8][GeometryList][ SwitchesDashboard6 ]>
+                <[uint32][InputID][SwitchMasterBattery.Output]>
+                <[tmvector3d][Pivot][ 0.579172 0.017141 0.182880 ]>
+                <[tmvector3d][Axis][ 0.0 1.0 0.0 ]>
+                <[float64][Scaling][0.9]>
+            >
+            // AV (GPS power)
+            <[hingedbodygraphics][DashSwitchAvionicsLever][]
+                <[uint32][PositionID][Fuselage.R]>
+                <[uint32][OrientationID][Fuselage.Q]>
+                <[string8][GeometryList][ SwitchesDashboard5 ]>
+                <[uint32][InputID][GPSSelectedOn.Output]>
+                <[tmvector3d][Pivot][ 0.579172 0.000221 0.182880 ]>
+                <[tmvector3d][Axis][ 0.0 1.0 0.0 ]>
+                <[float64][Scaling][0.9]>
+            >
+            // LAND
+            <[hingedbodygraphics][DashSwitchLandingLever][]
+                <[uint32][PositionID][Fuselage.R]>
+                <[uint32][OrientationID][Fuselage.Q]>
+                <[string8][GeometryList][ SwitchesDashboard4 ]>
+                <[uint32][InputID][LandingLightSwitch.Output]>
+                <[tmvector3d][Pivot][ 0.579172 -0.017598 0.182880 ]>
+                <[tmvector3d][Axis][ 0.0 1.0 0.0 ]>
+                <[float64][Scaling][0.9]>
+            >
+            // NAV
+            <[hingedbodygraphics][DashSwitchNavLever][]
+                <[uint32][PositionID][Fuselage.R]>
+                <[uint32][OrientationID][Fuselage.Q]>
+                <[string8][GeometryList][ SwitchesDashboard3 ]>
+                <[uint32][InputID][NavigationLightSwitch.Output]>
+                <[tmvector3d][Pivot][ 0.579172 -0.035036 0.182880 ]>
+                <[tmvector3d][Axis][ 0.0 1.0 0.0 ]>
+                <[float64][Scaling][0.9]>
+            >
+            // STROBE
+            <[hingedbodygraphics][DashSwitchStrobeLever][]
+                <[uint32][PositionID][Fuselage.R]>
+                <[uint32][OrientationID][Fuselage.Q]>
+                <[string8][GeometryList][ SwitchesDashboard2 ]>
+                <[uint32][InputID][StrobeLightSwitch.Output]>
+                <[tmvector3d][Pivot][ 0.579172 -0.052569 0.182880 ]>
+                <[tmvector3d][Axis][ 0.0 1.0 0.0 ]>
+                <[float64][Scaling][0.9]>
+            >
 
             // fuel selector
             <[hingedbodygraphics][FuelSelector][]
@@ -4378,51 +4432,51 @@
 
             <[soundmapping][RPMPitch1000][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.50) (104.82 1.00) (125.79 1.20) (524.11 1.20) ]>
+                <[tmvector2d][Map][ (0.00 0.50) (104.82 1.00) (136.27 1.30) (524.11 1.30) ]>
             >
             <[soundmapping][RPMPitch1200][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.00) (104.82 0.83) (125.79 1.00) (157.23 1.25) (524.11 1.25) ]>
+                <[tmvector2d][Map][ (0.00 0.00) (104.82 0.77) (136.27 1.00) (167.71 1.23) (524.11 1.23) ]>
             >
             <[soundmapping][RPMPitch1500][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.00) (125.79 0.80) (157.23 1.00) (188.68 1.20) (524.11 1.20) ]>
+                <[tmvector2d][Map][ (0.00 0.00) (136.27 0.81) (167.71 1.00) (199.16 1.19) (524.11 1.19) ]>
             >
             <[soundmapping][RPMPitch1800][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.00) (157.23 0.83) (188.68 1.00) (220.13 1.17) (524.11 1.17) ]>
+                <[tmvector2d][Map][ (0.00 0.00) (167.71 0.84) (199.16 1.00) (230.60 1.16) (524.11 1.16) ]>
             >
             <[soundmapping][RPMPitch2100][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.00) (188.68 0.86) (220.13 1.00) (246.33 1.12) (524.11 1.12) ]>
+                <[tmvector2d][Map][ (0.00 0.00) (199.16 0.86) (230.60 1.00) (246.33 1.07) (524.11 1.07) ]>
             >
             <[soundmapping][RPMPitch2350][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.00) (220.13 0.89) (246.33 1.00) (314.47 1.28) (524.11 1.67) ]>
+                <[tmvector2d][Map][ (0.00 0.00) (230.60 0.94) (246.33 1.00) (314.47 1.28) (524.11 1.67) ]>
             >
             <[soundmapping][RPMVolume1000][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.00) (50.00 0.50) (104.82 1.00) (125.79 0.00) (524.11 0.00) ]>
+                <[tmvector2d][Map][ (0.00 0.00) (50.00 0.50) (104.82 1.00) (136.27 0.00) (524.11 0.00) ]>
             >
             <[soundmapping][RPMVolume1200][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.00) (104.82 0.00) (125.79 1.00) (157.23 0.00) (524.11 0.00) ]>
+                <[tmvector2d][Map][ (0.00 0.00) (104.82 0.00) (136.27 1.00) (167.71 0.00) (524.11 0.00) ]>
             >
             <[soundmapping][RPMVolume1500][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.00) (104.82 0.00) (125.79 0.20) (157.23 1.00) (188.68 0.00) (524.11 0.00) ]>
+                <[tmvector2d][Map][ (0.00 0.00) (104.82 0.00) (136.27 0.20) (167.71 1.00) (199.16 0.00) (524.11 0.00) ]>
             >
             <[soundmapping][RPMVolume1800][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.00) (125.79 0.00) (157.23 0.20) (188.68 1.00) (220.13 0.00) (524.11 0.00) ]>
+                <[tmvector2d][Map][ (0.00 0.00) (136.27 0.00) (167.71 0.20) (199.16 1.00) (230.60 0.00) (524.11 0.00) ]>
             >
             <[soundmapping][RPMVolume2100][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.00) (188.68 0.00) (220.13 1.00) (246.33 0.00) (524.11 0.00) ]>
+                <[tmvector2d][Map][ (0.00 0.00) (199.16 0.00) (230.60 1.00) (246.33 0.00) (524.11 0.00) ]>
             >
             <[soundmapping][RPMVolume2350][]
                 <[string8][Input][RotationSpeed.Output]>
-                <[tmvector2d][Map][ (0.00 0.00) (188.68 0.00) (220.13 0.20) (246.33 1.00) (314.47 1.00) (524.11 1.00) ]>
+                <[tmvector2d][Map][ (0.00 0.00) (199.16 0.00) (230.60 0.20) (246.33 1.00) (314.47 1.00) (524.11 1.00) ]>
             >
             <[soundloop][RPMVolume1000LoopIntern][]
                 <[uint32][PositionID]   [Fuselage.R]>
@@ -4440,7 +4494,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume1200.Output]>
                 <[string8][InputPitch]  [RPMPitch1200.Output]>
-                <[string8][SoundFile]   [int1200rpm.wav]>
+                <[string8][SoundFile]   [int1300rpm.wav]>
                 <[tmvector3d][R0][ 1.475558 0.0 -0.11443 ]>
                 <[bool][External][false]>
             >
@@ -4450,7 +4504,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume1500.Output]>
                 <[string8][InputPitch]  [RPMPitch1500.Output]>
-                <[string8][SoundFile]   [int1500rpm.wav]>
+                <[string8][SoundFile]   [int1600rpm.wav]>
                 <[tmvector3d][R0][ 1.475558 0.0 -0.11443 ]>
                 <[bool][External][false]>
             >
@@ -4460,7 +4514,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume1800.Output]>
                 <[string8][InputPitch]  [RPMPitch1800.Output]>
-                <[string8][SoundFile]   [int1800rpm.wav]>
+                <[string8][SoundFile]   [int1900rpm.wav]>
                 <[tmvector3d][R0][ 1.475558 0.0 -0.11443 ]>
                 <[bool][External][false]>
             >
@@ -4470,7 +4524,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume2100.Output]>
                 <[string8][InputPitch]  [RPMPitch2100.Output]>
-                <[string8][SoundFile]   [int2100rpm.wav]>
+                <[string8][SoundFile]   [int2200rpm.wav]>
                 <[tmvector3d][R0][ 1.475558 0.0 -0.11443 ]>
                 <[bool][External][false]>
             >
@@ -4506,7 +4560,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume1200.Output]>
                 <[string8][InputPitch]  [RPMPitch1200.Output]>
-                <[string8][SoundFile]   [ext1200rpm.wav]>
+                <[string8][SoundFile]   [ext1300rpm.wav]>
                 <[tmvector3d][R0][ 1.475558 0.0 -0.11443 ]>
                 <[tmvector3d][X0][ 1.0 0.0 0.0 ]>
                 <[float64][Radius][5.0]>
@@ -4522,7 +4576,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume1500.Output]>
                 <[string8][InputPitch]  [RPMPitch1500.Output]>
-                <[string8][SoundFile]   [ext1500rpm.wav]>
+                <[string8][SoundFile]   [ext1600rpm.wav]>
                 <[tmvector3d][R0][ 1.475558 0.0 -0.11443 ]>
                 <[tmvector3d][X0][ 1.0 0.0 0.0 ]>
                 <[float64][Radius][5.0]>
@@ -4538,7 +4592,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume1800.Output]>
                 <[string8][InputPitch]  [RPMPitch1800.Output]>
-                <[string8][SoundFile]   [ext1800rpm_1.wav]>
+                <[string8][SoundFile]   [ext1900rpm.wav]>
                 <[tmvector3d][R0][ 1.475558 0.0 -0.11443 ]>
                 <[tmvector3d][X0][ 1.0 0.0 0.0 ]>
                 <[float64][Radius][5.0]>
@@ -4554,7 +4608,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume2100.Output]>
                 <[string8][InputPitch]  [RPMPitch2100.Output]>
-                <[string8][SoundFile]   [ext2100rpm_3.wav]>
+                <[string8][SoundFile]   [ext2200rpm.wav]>
                 <[tmvector3d][R0][ 1.475558 0.0 -0.11443 ]>
                 <[tmvector3d][X0][ 1.0 0.0 0.0 ]>
                 <[float64][Radius][5.0]>
@@ -4701,7 +4755,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume1200RightWindow.Output]>
                 <[string8][InputPitch]  [RPMPitch1200.Output]>
-                <[string8][SoundFile]   [ext1200rpm.wav]>
+                <[string8][SoundFile]   [ext1300rpm.wav]>
                 <[tmvector3d][R0][ 0.614657 -0.441008 0.122877 ]>
                 <[bool][External][false]>
             >
@@ -4711,7 +4765,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume1500RightWindow.Output]>
                 <[string8][InputPitch]  [RPMPitch1500.Output]>
-                <[string8][SoundFile]   [ext1500rpm.wav]>
+                <[string8][SoundFile]   [ext1600rpm.wav]>
                 <[tmvector3d][R0][ 0.614657 -0.441008 0.122877 ]>
                 <[bool][External][false]>
             >
@@ -4721,7 +4775,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume1800RightWindow.Output]>
                 <[string8][InputPitch]  [RPMPitch1800.Output]>
-                <[string8][SoundFile]   [ext1800rpm_1.wav]>
+                <[string8][SoundFile]   [ext1900rpm.wav]>
                 <[tmvector3d][R0][ 0.614657 -0.441008 0.122877 ]>
                 <[bool][External][false]>
             >
@@ -4731,7 +4785,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RPMVolume2100RightWindow.Output]>
                 <[string8][InputPitch]  [RPMPitch2100.Output]>
-                <[string8][SoundFile]   [ext2100rpm_3.wav]>
+                <[string8][SoundFile]   [ext2200rpm.wav]>
                 <[tmvector3d][R0][ 0.614657 -0.441008 0.122877 ]>
                 <[bool][External][false]>
             >
@@ -4932,7 +4986,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [TailSkidMap.Output]>
                 <[string8][InputPitch]  [TailSkidPitch.Output]>
-                <[string8][SoundFile]   [skid.wav]>
+                <[string8][SoundFile]   [ground_roll.wav]>
                 <[tmvector3d][R0][ 16.43071 0.0 -1.297287 ]>
                 <[float64][Radius][10.0]>
                 <[float64][Range][500.0]>
@@ -4954,7 +5008,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [LeftSkidMap.Output]>
                 <[string8][InputPitch]  [LeftSkidPitch.Output]>
-                <[string8][SoundFile]   [skid.wav]>
+                <[string8][SoundFile]   [ground_roll.wav]>
                 <[tmvector3d][R0][ 16.43071 0.0 -1.297287 ]>
                 <[float64][Radius][10.0]>
                 <[float64][Range][500.0]>
@@ -4976,7 +5030,7 @@
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputVolume] [RightSkidMap.Output]>
                 <[string8][InputPitch]  [RightSkidPitch.Output]>
-                <[string8][SoundFile]   [skid.wav]>
+                <[string8][SoundFile]   [ground_roll.wav]>
                 <[tmvector3d][R0][ 16.43071 0.0 -1.297287 ]>
                 <[float64][Radius][10.0]>
                 <[float64][Range][500.0]>
@@ -5089,7 +5143,7 @@
                 <[string8][InputTrigger][FuelSelectorSound.Output]>
                 <[string8][InputVolume] [0.2]>
                 <[string8][InputPitch]  [1.0]>
-                <[string8][SoundFile]   [fuelselector.wav]>
+                <[string8][SoundFile]   [magnetoswitch.wav]>
                 <[tmvector3d][R0][ 0.263114 0.349003 -0.124388 ]>
                 <[float64][Radius][0.5]>
                 <[float64][Range][4.0]>
@@ -5114,32 +5168,32 @@
 
             // flap lever
             <[soundinput][FlapLeverPullSound][]
-                <[string8][InputID][FlapLeverPullSound.Output]>
+                <[uint32][InputID][FlapLeverPullSound.Output]>
             >
             <[sound_multi][SoundFlapLeverPull][]
                 <[uint32][PositionID]   [Fuselage.R]>
                 <[uint32][OrientationID][Fuselage.Q]>
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputTrigger][FlapLeverPullSound.Output]>
-                <[string8][InputVolume] [0.01]>
-                <[string8][InputPitch]  [0.6]>
-                <[string8][SoundFile]   [magnetoswitch.wav]>
+                <[string8][InputVolume] [0.3]>
+                <[string8][InputPitch]  [1.0]>
+                <[string8][SoundFile]   [flap.wav]>
                 <[tmvector3d][R0][ 0.038831 0.349003 0.539333 ]>
                 <[float64][Radius][0.5]>
                 <[float64][Range][4.0]>
                 <[bool][External][false]>
             >
             <[soundinput][FlapLeverReleaseSound][]
-                <[string8][InputID][FlapLeverReleaseSound.Output]>
+                <[uint32][InputID][FlapLeverReleaseSound.Output]>
             >
             <[sound_multi][SoundFlapLeverRelease][]
                 <[uint32][PositionID]   [Fuselage.R]>
                 <[uint32][OrientationID][Fuselage.Q]>
                 <[uint32][VelocityID]   [Fuselage.V]>
                 <[string8][InputTrigger][FlapLeverReleaseSound.Output]>
-                <[string8][InputVolume] [0.4]>
-                <[string8][InputPitch]  [1.2]>
-                <[string8][SoundFile]   [magnetoswitch.wav]>
+                <[string8][InputVolume] [0.3]>
+                <[string8][InputPitch]  [1.1]>
+                <[string8][SoundFile]   [flap.wav]>
                 <[tmvector3d][R0][ 0.038831 0.349003 0.539333 ]>
                 <[float64][Radius][0.5]>
                 <[float64][Range][4.0]>
